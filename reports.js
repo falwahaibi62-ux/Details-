@@ -475,8 +475,9 @@
                         <p class="text-[11px] text-surface-400">Labor fees, cash, Zelle, and PMO summary</p>
                     </div>
                 </div>
-                <div class="overflow-x-auto rounded-xl border border-surface-100">
-                    <table class="w-full text-left border-collapse text-[11px]">
+                <p class="md:hidden text-[10px] text-surface-400 -mb-2"><i class="fa-solid fa-arrows-left-right mr-1"></i>Swipe sideways to see all columns. Type and Total stay in view.</p>
+                <div class="overflow-x-auto rounded-xl border border-surface-100" style="-webkit-overflow-scrolling:touch">
+                    <table class="w-full text-left border-collapse text-[11px] min-w-[1500px] [&_th]:whitespace-nowrap [&_td]:whitespace-nowrap">
                         <thead>
                             <tr class="bg-surface-50 text-surface-500 uppercase font-bold text-[9px] border-b border-surface-200/80">
                                 <th class="p-1.5 border-r text-center text-[9px] tracking-wider" colspan="6"></th>
@@ -490,7 +491,7 @@
                                 <th class="p-1.5 border-r text-center text-[9px] tracking-wider"></th>
                             </tr>
                             <tr class="bg-surface-50 text-surface-600 uppercase font-bold border-b border-surface-200/80 text-[10px]">
-                                <th class="p-2.5 border-r text-left">Type</th>
+                                <th class="p-2.5 border-r text-left sticky left-0 z-20 bg-surface-50">Type</th>
                                 <th class="p-2.5 border-r text-center">Foreman</th>
                                 <th class="p-2.5 border-r text-center">Helpers</th>
                                 <th class="p-2.5 border-r text-center">Drivers</th>
@@ -510,13 +511,13 @@
                                 <th class="p-2.5 border-r text-center text-accent-700 bg-accent-50/30">CC Balance</th>
                                 <th class="p-2.5 border-r text-center text-accent-700 bg-accent-50/30">WT PU</th>
                                 <th class="p-2.5 border-r text-center text-accent-700 bg-accent-50/30">WT Balance</th>
-                                <th class="p-2.5 text-center bg-primary-600 text-white font-extrabold">Total After Deposit</th>
+                                <th class="p-2.5 text-center bg-primary-600 text-white font-extrabold sticky right-0 z-20 shadow-[-6px_0_8px_-6px_rgba(0,0,0,.25)]">Total After Deposit</th>
                             </tr>
                         </thead>
                         <tbody class="font-semibold text-surface-700 divide-y divide-surface-100">
                             ${officialRows(s).map((r) => `
                             <tr class="${r.isTotal ? 'bg-surface-50 font-extrabold text-surface-900 border-t-2 border-surface-300' : 'hover:bg-surface-50 transition-colors'}">
-                                <td class="p-2.5 border-r text-left whitespace-nowrap">${r.label}<div class="text-[9px] font-medium text-surface-400">${r.note}</div></td>
+                                <td class="p-2.5 border-r text-left whitespace-nowrap sticky left-0 z-10 ${r.isTotal ? 'bg-surface-50' : 'bg-white'} shadow-[6px_0_8px_-6px_rgba(0,0,0,.15)]">${r.label}<div class="text-[9px] font-medium text-surface-400">${r.note}</div></td>
                                 <td class="p-2.5 border-r text-center">${money(r.o.foreman)}</td>
                                 <td class="p-2.5 border-r text-center">${money(r.o.helpers)}</td>
                                 <td class="p-2.5 border-r text-center">${money(r.o.drivers)}</td>
@@ -536,7 +537,7 @@
                                 <td class="p-2.5 border-r text-center text-accent-600 font-bold">${money(r.o.destCc)}</td>
                                 <td class="p-2.5 border-r text-center text-accent-600 font-bold">${money(r.o.puWt)}</td>
                                 <td class="p-2.5 border-r text-center text-accent-600 font-bold">${money(r.o.destWt)}</td>
-                                <td class="p-2.5 border-r text-center bg-primary-50 text-primary-800 font-extrabold text-xs">${money(r.after)}<div class="text-[9px] font-medium text-surface-400">${r.afterNote}</div></td>
+                                <td class="p-2.5 text-center bg-primary-50 text-primary-800 font-extrabold text-xs sticky right-0 z-10 shadow-[-6px_0_8px_-6px_rgba(0,0,0,.25)]">${money(r.after)}<div class="text-[9px] font-medium text-surface-400">${r.afterNote}</div></td>
                             </tr>`).join('')}
                         </tbody>
                     </table>
